@@ -1,5 +1,5 @@
-# CooperOS 1.1.0 shell startup script (runs from /disk1/AutoRun.cush).
-echo CooperOS 1.1.0
-help
+# CopperOS 1.1.0 shell startup script (runs from /disk1/AutoRun.cush).
+Echo CopperOS 1.1.0
+Help
 # Repeat the banner last: the TUI log ring keeps only the newest lines.
-echo CooperOS 1.1.0 ready
+Echo CopperOS 1.1.0 ready

@@ -1,25 +1,25 @@
-# CooperOS 1.1.0
+# CopperOS 1.1.0
 
-CooperOS is the distribution baseline for CuKernel 1.1.0.  It composes the
-kernel, the twenty-image standard-module bundle and the Cooper-Software CuPk
+CopperOS is the distribution baseline for CuKernel 1.1.0.  It composes the
+kernel, the twenty-image standard-module bundle and the Copper-Software CuPk
 packages into bootable BIOS/UEFI media and two disk images:
 
 | Artifact | Format | Contents |
 |----------|--------|----------|
-| `dist/CooperOS-bios.iso` | El Torito ISO | CuKernel BIOS boot path (kernel copy) |
-| `dist/CooperOS-uefi.iso` | El Torito ISO | CuKernel UEFI boot path (kernel copy) |
-| `dist/CooperOS-aarch64.img` | arm64 `Image` | AArch64 kernel copy |
-| `dist/CooperOS-data.img` | CuFS v1, 64 MiB | staging tree, mounted as `/disk1` |
-| `dist/CooperOS-system.cufs` | CuFS v1, 64 MiB | staging tree for installer targets |
+| `dist/CopperOS-bios.iso` | El Torito ISO | CuKernel BIOS boot path (kernel copy) |
+| `dist/CopperOS-uefi.iso` | El Torito ISO | CuKernel UEFI boot path (kernel copy) |
+| `dist/CopperOS-aarch64.img` | arm64 `Image` | AArch64 kernel copy |
+| `dist/CopperOS-data.img` | CuFS v1, 64 MiB | staging tree, mounted as `/disk1` |
+| `dist/CopperOS-system.cufs` | CuFS v1, 64 MiB | staging tree for installer targets |
 
 The repository never copies kernel sources.  It drives the sibling
-`CuKernel`, `CuKernel-Standard-Modules` and `Cooper-Software` checkouts and
+`CuKernel`, `CuKernel-Standard-Modules` and `Copper-Software` checkouts and
 copies only their build products.
 
 ## Layout
 
 ```
-CooperOS/
+CopperOS/
   build.py                 distribution orchestrator and verifier
   profile/default.json     modules, packages, settings and image sizes
   system/settings.cfg      AutoRun/LegacyBuiltins/accounts settings
@@ -41,16 +41,16 @@ CooperOS/
   `CuKernel/tools/vendor/QEMU` or on `PATH`).
 
 Sibling discovery uses these environment variables, falling back to the
-`..\CuKernel`, `..\CuKernel-Standard-Modules` and `..\Cooper-Software`
+`..\CuKernel`, `..\CuKernel-Standard-Modules` and `..\Copper-Software`
 directories:
 
 | Variable | Purpose |
 |----------|---------|
 | `CUKERNEL_ROOT` | CuKernel checkout |
 | `MODULES_ROOT` | CuKernel-Standard-Modules checkout |
-| `SOFTWARE_ROOT` | Cooper-Software checkout |
+| `SOFTWARE_ROOT` | Copper-Software checkout |
 | `QEMU` | explicit `qemu-system-x86_64` path |
-| `COOPEROS_DEFAULT_PASSWORD` | default host password used for account hashes |
+| `COPPEROS_DEFAULT_PASSWORD` | default host password used for account hashes |
 
 ## Build
 
@@ -68,7 +68,7 @@ The full build performs these steps:
    ISOs).
 2. `CuKernel/build.py --arch aarch64 --modules <modules> --build-only`
    (AArch64 `Image`).
-3. `Cooper-Software/tools/build.py --check` and the package build.
+3. `Copper-Software/tools/build.py --check` and the package build.
 4. Stage `/system`, `/AutoRun.cush`, `/packages/*.cupk`, and the
    `system`, `coreutils` and `editor` packages installed with
    `cuco.install_package` under
@@ -77,8 +77,8 @@ The full build performs these steps:
    `.cuex` command (see Runtime layout).
 6. Write `/system/manifest.json` (distribution version, kernel builds,
    19 module records, three package records and the command list).
-7. Build `dist/CooperOS-data.img` as a CuFS v1 volume with `tools/installer.py`.
-8. Build `dist/CooperOS-system.cufs` with `cufs.format_image` + `CuFS`.
+7. Build `dist/CopperOS-data.img` as a CuFS v1 volume with `tools/installer.py`.
+8. Build `dist/CopperOS-system.cufs` with `cufs.format_image` + `CuFS`.
 9. Copy the kernel ISOs (and the AArch64 image) into `dist/`.
 
 The build is deterministic: package archives use the fixed 1980 epoch,
@@ -111,7 +111,7 @@ images.
                           guest:Guest:!nopassword
 /system/manifest.json     version, kernel builds, modules, packages, commands
 /system/commands/*.cucm   CuCm front-ends for every installed CuEx command
-/AutoRun.cush             prints "CooperOS 1.1.0" and help
+/AutoRun.cush             prints "CopperOS 1.1.0" and help
 /packages/*.cupk          installable package archives
 /software/application/    installed packages (prog/, installed.cupk, ...)
 ```
@@ -136,8 +136,8 @@ capitalised name.
 hashes are `SHA-256(salt + password)` rendered as `<salt-hex>$<digest-hex>`.
 The 8-byte salt is derived from the account name so repeated builds are
 byte-identical; it provides no secrecy and should be replaced when accounts
-are provisioned.  The default password is `cooper`; override it with
-`COOPEROS_DEFAULT_PASSWORD` before building.  The Guest account stores
+are provisioned.  The default password is `copper`; override it with
+`COPPEROS_DEFAULT_PASSWORD` before building.  The Guest account stores
 `!nopassword`.
 
 ## Verification
@@ -158,9 +158,9 @@ It prints an artifact table with sizes and SHA-256 hashes and exits nonzero
 on any failure.
 
 `--test` runs the same checks and then boots the kernel BIOS image with
-`dist/CooperOS-data.img` as the second IDE disk (`-serial stdio -display none
+`dist/CopperOS-data.img` as the second IDE disk (`-serial stdio -display none
 -no-reboot`, 60 s).  It passes only when `CuShell ready`, `CuFS: /disk1` and
-the AutoRun banner `CooperOS 1.1.0` appear and no kernel `EXCEPTION` is
+the AutoRun banner `CopperOS 1.1.0` appear and no kernel `EXCEPTION` is
 observed.  No interactive input is used.  When QEMU is unavailable the test
 is reported as **SKIPPED** (exit status 2) rather than passed.
 
@@ -171,8 +171,8 @@ $ python -m unittest discover -s tests -v
 ## Limitations
 
 * The BIOS/UEFI/AArch64 artifacts are copies of the kernel build products;
-  CooperOS does not modify the kernel repository.
-* Cooper-Software builds x86_64 programs only.  The AArch64 member of each
+  CopperOS does not modify the kernel repository.
+* Copper-Software builds x86_64 programs only.  The AArch64 member of each
   generated CuCm front-end is a valid but empty CuHeader so the container is
   well formed; build the package for AArch64 to run it under the AArch64
   kernel's EL0 loader.

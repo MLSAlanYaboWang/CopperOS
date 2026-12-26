@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CooperOS host installer.
+"""CopperOS host installer.
 
 The host installer is the authority for the account database and the CuFS
 system image:
@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 from typing import Any, Iterable
 
-DEFAULT_PASSWORD = os.environ.get("COOPEROS_DEFAULT_PASSWORD", "cooper")
+DEFAULT_PASSWORD = os.environ.get("COPPEROS_DEFAULT_PASSWORD", "copper")
 SETTINGS_RELATIVE = Path("system") / "settings.cfg"
 USERS_RELATIVE = Path("system") / "users.tab"
 MANIFEST_RELATIVE = Path("system") / "manifest.json"
@@ -99,7 +99,7 @@ def password_hash(name: str, password: str | None = None) -> str:
     """Return ``<salt-hex>$<sha256-hex>`` with a deterministic salt."""
     if password is None:
         password = DEFAULT_PASSWORD
-    salt = hashlib.sha256(f"CooperOS:{name}".encode("utf-8")).digest()[:8]
+    salt = hashlib.sha256(f"CopperOS:{name}".encode("utf-8")).digest()[:8]
     digest = hashlib.sha256(salt + password.encode("utf-8")).hexdigest()
     return f"{salt.hex()}${digest}"
 
@@ -334,7 +334,7 @@ def write_system_image(
     staging_root: str | Path,
     image_path: str | Path,
     size_bytes: int = 64 * 1024 * 1024,
-    label: str = "CooperOS",
+    label: str = "CopperOS",
     *,
     kernel_root: str | Path | None = None,
     cufs: Any | None = None,
@@ -393,7 +393,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser.add_argument("staging", type=Path)
     parser.add_argument("image", type=Path, nargs="?")
     parser.add_argument("--size-mib", type=int, default=64)
-    parser.add_argument("--label", default="CooperOS")
+    parser.add_argument("--label", default="CopperOS")
     parser.add_argument("--kernel", type=Path, default=None)
     parser.add_argument("--accounts-only", action="store_true")
     arguments = parser.parse_args(list(argv) if argv is not None else None)

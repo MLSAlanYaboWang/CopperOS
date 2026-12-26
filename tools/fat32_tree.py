@@ -42,7 +42,7 @@ def find_kernel_root() -> Path:
     candidates: list[Path] = []
     if override:
         candidates.append(Path(override))
-    # CooperOS is a sibling of CuKernel: J:\CooperOS -> J:\CuKernel.
+    # CopperOS is a sibling of CuKernel: J:\CopperOS -> J:\CuKernel.
     candidates.append(Path(__file__).resolve().parents[1].parent / "CuKernel")
     candidates.append(Path.cwd() / ".." / "CuKernel")
     for candidate in candidates:

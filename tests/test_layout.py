@@ -1,4 +1,4 @@
-"""CooperOS distribution layout and artifact tests.
+"""CopperOS distribution layout and artifact tests.
 
 Run after a distribution build::
 
@@ -22,10 +22,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 STAGING = ROOT / "build" / "staging"
 
-DATA_IMAGE = DIST / "CooperOS-data.img"
-SYSTEM_IMAGE = DIST / "CooperOS-system.cufs"
-BIOS_ISO = DIST / "CooperOS-bios.iso"
-UEFI_ISO = DIST / "CooperOS-uefi.iso"
+DATA_IMAGE = DIST / "CopperOS-data.img"
+SYSTEM_IMAGE = DIST / "CopperOS-system.cufs"
+BIOS_ISO = DIST / "CopperOS-bios.iso"
+UEFI_ISO = DIST / "CopperOS-uefi.iso"
 
 
 def _kernel_root() -> Path:

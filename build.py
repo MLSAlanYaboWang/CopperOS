@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""CooperOS 1.1.0 distribution build driver.
+"""CopperOS 1.1.0 distribution build driver.
 
 The driver composes the sibling repositories into a bootable distribution:
 
-1. locate CuKernel, CuKernel-Standard-Modules and Cooper-Software;
+1. locate CuKernel, CuKernel-Standard-Modules and Copper-Software;
 2. build the kernel for AMD64 (BIOS + UEFI ISOs) and AArch64 (Image);
-3. build the Cooper-Software CuPk packages;
+3. build the Copper-Software CuPk packages;
 4. stage ``/system``, install the packages under ``software/application`` and
    write ``/system/manifest.json``;
 5. write a 64 MiB CuFS data image;
@@ -39,14 +39,14 @@ STAGING = BUILD / "staging"
 DEFAULT_PROFILE = ROOT / "profile" / "default.json"
 VERSION_FILE = ROOT / "VERSION"
 
-DATA_IMAGE = DIST / "CooperOS-data.img"
-SYSTEM_IMAGE = DIST / "CooperOS-system.cufs"
-BIOS_ISO = DIST / "CooperOS-bios.iso"
-UEFI_ISO = DIST / "CooperOS-uefi.iso"
-AARCH64_IMAGE = DIST / "CooperOS-aarch64.img"
+DATA_IMAGE = DIST / "CopperOS-data.img"
+SYSTEM_IMAGE = DIST / "CopperOS-system.cufs"
+BIOS_ISO = DIST / "CopperOS-bios.iso"
+UEFI_ISO = DIST / "CopperOS-uefi.iso"
+AARCH64_IMAGE = DIST / "CopperOS-aarch64.img"
 
 REQUIRED_ARTIFACTS = (DATA_IMAGE, SYSTEM_IMAGE, BIOS_ISO, UEFI_ISO)
-QEMU_MARKERS = (b"CuShell ready", b"CuFS: /disk1", b"CooperOS 1.1.0")
+QEMU_MARKERS = (b"CuShell ready", b"CuFS: /disk1", b"CopperOS 1.1.0")
 QEMU_FORBIDDEN = b"EXCEPTION"
 QEMU_TIMEOUT_SECONDS = 60.0
 
@@ -90,7 +90,7 @@ def modules_root() -> Path:
 def software_root() -> Path:
     return _locate(
         "SOFTWARE_ROOT",
-        "Cooper-Software",
+        "Copper-Software",
         ("tools/build.py", "packages"),
     )
 
@@ -186,7 +186,7 @@ def build_kernel(kernel: Path, modules: Path) -> None:
 
 
 def build_software(software: Path, kernel: Path) -> Path:
-    print("[software] Cooper-Software --check")
+    print("[software] Copper-Software --check")
     env = _env_with_kernel(kernel)
     _run([sys.executable, str(software / "tools" / "build.py"), "--check"], software, env)
     print("[software] building CuPk packages")
@@ -197,7 +197,7 @@ def build_software(software: Path, kernel: Path) -> Path:
 def _aarch64_placeholder() -> bytes:
     """Return a valid 256-byte CuHeader for the unused AArch64 CuCm member.
 
-    Cooper-Software builds x86_64 CuEx programs only.  CuCm requires both
+    Copper-Software builds x86_64 CuEx programs only.  CuCm requires both
     architecture members, so the AArch64 slot carries a well-formed header
     with a declared entry point but no code.  The x86_64 kernel extracts the
     real x86_64 member; an AArch64 kernel will report a bad image rather than
@@ -235,7 +235,7 @@ def install_command_wrappers(staging: Path, cuco: Any) -> list[str]:
         payload = program.read_bytes()
         blob = cuco.build_cucm(
             name,
-            f"CooperOS {name} command (from {program.parent.parent.name})",
+            f"CopperOS {name} command (from {program.parent.parent.name})",
             {"x86_64": payload, "aarch64": _aarch64_placeholder()},
         )
         target.write_bytes(blob)
@@ -350,7 +350,7 @@ def build_images(profile: dict[str, Any]) -> None:
 
     print(f"[image] CuFS {DATA_IMAGE} ({data_size // (1024 * 1024)} MiB)")
     result = installer.write_system_image(
-        STAGING, DATA_IMAGE, data_size, "CooperOS"
+        STAGING, DATA_IMAGE, data_size, "CopperOS"
     )
     if result["fsck"]:
         raise BuildError("CuFS fsck: " + "; ".join(result["fsck"]))
@@ -361,7 +361,7 @@ def build_images(profile: dict[str, Any]) -> None:
 
     print(f"[image] CuFS {SYSTEM_IMAGE} ({system_size // (1024 * 1024)} MiB)")
     result = installer.write_system_image(
-        STAGING, SYSTEM_IMAGE, system_size, "CooperOS"
+        STAGING, SYSTEM_IMAGE, system_size, "CopperOS"
     )
     if result["fsck"]:
         raise BuildError("CuFS fsck: " + "; ".join(result["fsck"]))
@@ -759,7 +759,7 @@ def build(profile: dict[str, Any], no_kernel: bool) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Build the CooperOS 1.1.0 distribution."
+        description="Build the CopperOS 1.1.0 distribution."
     )
     parser.add_argument(
         "--profile", type=Path, default=DEFAULT_PROFILE, help="distribution profile"

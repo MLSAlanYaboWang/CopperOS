@@ -1,4 +1,4 @@
-"""CooperOS host tools: image builders and the system installer."""
+"""CopperOS host tools: image builders and the system installer."""
 
 from . import fat32_tree, installer
 
